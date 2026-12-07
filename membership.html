@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Membership – TENPOSDA ALUMNI</title>
+<link rel="stylesheet" href="base.css"/>
+<style>
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.tier{border-radius:4px;padding:40px 32px;transition:transform 0.3s;}
+.tier-free{background:var(--white);border:1px solid rgba(10,107,69,0.15);}
+.tier-full{background:var(--emerald-dark);border:1px solid var(--emerald-dark);}
+.tier-patron{background:var(--emerald-dark);border:1px solid var(--emerald-dark);}
+.tier:hover{transform:translateY(-5px);}
+.tier-badge{display:inline-flex;align-items:center;gap:6px;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:2px;margin-bottom:20px;}
+.badge-free{background:var(--cream);color:var(--text-muted);}
+.badge-popular{background:var(--gold);color:var(--emerald-dark);}
+.badge-patron{background:rgba(201,168,76,0.2);color:var(--gold);}
+.tier-name{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.1em;margin-bottom:16px;}
+.tier-free .tier-name{color:var(--text-dark);}
+.tier-full .tier-name,.tier-patron .tier-name{color:rgba(255,255,255,0.75);}
+.tier-price{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;line-height:1;margin-bottom:4px;}
+.tier-free .tier-price{color:var(--emerald);}
+.tier-full .tier-price,.tier-patron .tier-price{color:var(--gold);}
+.tier-period{font-size:0.78rem;margin-bottom:28px;}
+.tier-free .tier-period{color:var(--text-muted);}
+.tier-full .tier-period,.tier-patron .tier-period{color:rgba(255,255,255,0.55);}
+.tier-features{list-style:none;margin-bottom:32px;}
+.tier-features li{padding:10px 0;border-bottom:1px solid;font-size:0.88rem;display:flex;gap:10px;align-items:flex-start;}
+.tier-free .tier-features li{border-color:rgba(10,107,69,0.1);color:var(--text-mid);}
+.tier-full .tier-features li{border-color:rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);}
+.tier-patron .tier-features li{border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);}
+.tier-features li::before{content:'✦';font-size:0.5rem;color:var(--gold);flex-shrink:0;margin-top:4px;}
+.tier-btn{display:block;text-align:center;padding:14px;border-radius:2px;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:all 0.25s;cursor:pointer;border:none;font-family:'Lato',sans-serif;width:100%;}
+.tier-free .tier-btn{background:var(--emerald);color:var(--white);}
+.tier-free .tier-btn:hover{background:var(--emerald-dark);}
+.tier-full .tier-btn{background:rgba(255,255,255,0.15);color:var(--white);border:1px solid rgba(255,255,255,0.3);}
+.tier-full .tier-btn:hover{background:rgba(255,255,255,0.22);}
+.tier-patron .tier-btn{background:rgba(201,168,76,0.15);color:var(--gold);border:1px solid rgba(201,168,76,0.3);}
+.tier-patron .tier-btn:hover{background:var(--gold);color:var(--burgundy-dark);}
+.compare-table{width:100%;border-collapse:collapse;margin-top:56px;}
+.compare-table th{padding:16px 20px;font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;text-align:center;}
+.compare-table th:first-child{text-align:left;}
+.compare-table th.th-em{background:var(--emerald);color:var(--white);}
+.compare-table th.th-bur{background:var(--emerald);color:var(--white);}
+.compare-table td{padding:14px 20px;font-size:0.85rem;text-align:center;border-bottom:1px solid rgba(10,107,69,0.1);}
+.compare-table td:first-child{text-align:left;font-weight:400;color:var(--text-mid);}
+.compare-table tr:nth-child(even){background:var(--cream);}
+.check{color:var(--emerald);font-weight:700;}
+.cross{color:rgba(122,122,122,0.4);}
+.gold-check{color:var(--gold);font-weight:700;}
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.benefit{padding:32px;background:var(--white);border-radius:4px;border-left:4px solid var(--gold);}
+.benefit-icon{font-size:1.8rem;margin-bottom:14px;}
+.benefit-title{font-family:'Cinzel',serif;font-size:0.82rem;letter-spacing:0.1em;color:var(--emerald);margin-bottom:8px;font-weight:600;}
+.benefit-desc{font-size:0.85rem;color:var(--text-muted);line-height:1.7;font-weight:300;}
+.faq{margin-top:56px;}
+.faq-item{border-bottom:1px solid rgba(10,107,69,0.12);overflow:hidden;}
+.faq-q{padding:20px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700;font-size:0.92rem;color:var(--text-dark);}
+.faq-q::after{content:'+';font-size:1.2rem;color:var(--gold);font-weight:300;transition:transform 0.3s;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.3s;}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:18px;}
+.faq-a p{font-size:0.88rem;color:var(--text-muted);line-height:1.75;font-weight:300;}
+.signup-form{background:var(--white);border-radius:4px;padding:48px;border:1px solid rgba(10,107,69,0.12);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group.full{grid-column:span 2;}
+.form-label{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--text-muted);}
+.form-input,.form-select,.form-textarea{padding:12px 16px;border:1px solid rgba(10,107,69,0.2);border-radius:2px;font-family:'Lato',sans-serif;font-size:0.9rem;background:var(--cream);color:var(--text-dark);outline:none;transition:border-color 0.2s;width:100%;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--emerald);}
+.form-textarea{resize:vertical;min-height:100px;}
+.form-submit{background:var(--emerald);color:var(--white);border:none;padding:16px 40px;font-family:'Lato',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:background 0.25s;margin-top:8px;}
+.form-submit:hover{background:var(--emerald-dark);}
+.tier-select{display:flex;gap:12px;flex-wrap:wrap;}
+.tier-radio{display:none;}
+.tier-radio-label{padding:10px 18px;border:1px solid rgba(10,107,69,0.2);border-radius:2px;cursor:pointer;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;}
+.tier-radio:checked+.tier-radio-label{background:var(--emerald);color:var(--white);border-color:var(--emerald);}
+@media(max-width:900px){.tiers,.benefits-grid{grid-template-columns:1fr;}.form-grid{grid-template-columns:1fr;}.form-group.full{grid-column:span 1;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand"><div class="nav-emblem">T</div>TENPOSDA ALUMNI</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="directory.html">Directory</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="membership.html" class="nav-cta active">Join</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">◆</span><span>Membership</span></div>
+    <div class="page-tag">Belong · Grow · Give Back</div>
+    <h1>Join the <span>Network</span></h1>
+    <p>Your TENPOSDA journey didn't end at graduation. Membership connects you to 12,000+ peers, opens exclusive opportunities, and lets you shape the next generation of graduates.</p>
+  </div>
+</div>
+
+<!-- TIERS -->
+<section style="background:var(--cream);">
+  <div class="section-tag reveal" style="justify-content:center;">Choose Your Plan</div>
+  <h2 class="section-title reveal" style="text-align:center;">Membership <em>Tiers</em></h2>
+  <p class="section-desc reveal" style="text-align:center;margin:0 auto;">Every graduate qualifies. Every tier offers value. Choose what fits your stage and commitment.</p>
+  <div class="tiers">
+    <div class="tier tier-free reveal">
+      <div class="tier-badge badge-free">◆ Free</div>
+      <div class="tier-name">Associate Member</div>
+      <div class="tier-price">KSH0</div>
+      <div class="tier-period">Lifetime, always free</div>
+      <ul class="tier-features">
+        <li>Digital alumni card</li>
+        <li>Public alumni directory access</li>
+        <li>Monthly newsletter</li>
+        <li>Public event invitations</li>
+        <li>TENPOSDA news & announcements</li>
+      </ul>
+      <button class="tier-btn" onclick="selectTier('Associate')">Get Started Free</button>
+    </div>
+    <div class="tier tier-full reveal" style="transition-delay:0.1s">
+      <div class="tier-badge badge-popular">★ Most Popular</div>
+      <div class="tier-name">Full Member</div>
+      <div class="tier-price">KSH120</div>
+      <div class="tier-period">per year · cancel anytime</div>
+      <ul class="tier-features">
+        <li>Everything in Associate</li>
+        <li>Full alumni directory with contacts</li>
+        <li>Priority event booking & discounts</li>
+        <li>Mentorship programme access</li>
+        <li>Exclusive job board listings</li>
+        <li>Annual Gala invitation</li>
+        <li>Member voting rights</li>
+      </ul>
+      <button class="tier-btn" onclick="selectTier('Full Member')">Join as Full Member</button>
+    </div>
+    <div class="tier tier-patron reveal" style="transition-delay:0.2s">
+      <div class="tier-badge badge-patron">✦ Patron</div>
+      <div class="tier-name">Patron Member</div>
+      <div class="tier-price">KSH500</div>
+      <div class="tier-period">per year · legacy status</div>
+      <ul class="tier-features">
+        <li>Everything in Full Member</li>
+        <li>Reserved table at Annual Gala</li>
+        <li>Board advisory committee access</li>
+        <li>Named scholarship contribution</li>
+        <li>Legacy recognition in annual report</li>
+        <li>One-on-one executive networking</li>
+        <li>Lifetime honorary membership option</li>
+      </ul>
+      <button class="tier-btn" onclick="selectTier('Patron')">Become a Patron</button>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section style="background:var(--white);">
+  <div class="section-tag reveal">Why Join</div>
+  <h2 class="section-title reveal">What Membership <em>Gives You</em></h2>
+  <p class="section-desc reveal">Beyond the features — here's what being part of TENPOSDA Alumni truly means.</p>
+  <div class="benefits-grid">
+    <div class="benefit reveal">
+      <div class="benefit-icon">🌐</div>
+      <div class="benefit-title">Global Network</div>
+      <div class="benefit-desc">Instant access to 12,000 professionals across 68 countries. Whether you're relocating, fundraising, or hiring — your network is your net worth.</div>
+    </div>
+    <div class="benefit reveal" style="transition-delay:0.1s">
+      <div class="benefit-icon">🎓</div>
+      <div class="benefit-title">Mentorship</div>
+      <div class="benefit-desc">Be matched with senior alumni mentors in your field — or become a mentor yourself and shape the careers of the next cohort.</div>
+    </div>
+    <div class="benefit reveal" style="transition-delay:0.2s">
+      <div class="benefit-icon">💼</div>
+      <div class="benefit-title">Career Opportunities</div>
+      <div class="benefit-desc">Exclusive job postings from alumni-led companies, partner organisations, and global institutions shared only with TENPOSDA members.</div>
+    </div>
+    <div class="benefit reveal" style="transition-delay:0.3s">
+      <div class="benefit-icon">🥂</div>
+      <div class="benefit-title">Exclusive Events</div>
+      <div class="benefit-desc">Priority access to galas, summits, regional mixers, and intimate masterclasses — all designed for meaningful professional and personal connection.</div>
+    </div>
+    <div class="benefit reveal" style="transition-delay:0.4s">
+      <div class="benefit-icon">📣</div>
+      <div class="benefit-title">Voice & Advocacy</div>
+      <div class="benefit-desc">Full members vote in board elections, participate in policy consultations, and have their voices heard in how the Association is run.</div>
+    </div>
+    <div class="benefit reveal" style="transition-delay:0.5s">
+      <div class="benefit-icon">❤️</div>
+      <div class="benefit-title">Legacy & Giving</div>
+      <div class="benefit-desc">Contribute to the TENPOSDA Scholarship Fund and leave a lasting mark. Your membership directly funds opportunities for future graduates in need.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section style="background:var(--cream);">
+  <div class="section-tag reveal">Full Comparison</div>
+  <h2 class="section-title reveal">Feature <em>Breakdown</em></h2>
+  <table class="compare-table reveal">
+    <thead>
+      <tr>
+        <th style="text-align:left;color:var(--text-muted);font-size:0.7rem;">Feature</th>
+        <th>Associate</th>
+        <th class="th-em">Full Member</th>
+        <th class="th-bur">Patron</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Digital Alumni Card</td><td class="check">✓</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Monthly Newsletter</td><td class="check">✓</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Public Events</td><td class="check">✓</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Full Alumni Directory</td><td class="cross">—</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Contact Details Visible</td><td class="cross">—</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Mentorship Programme</td><td class="cross">—</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Job Board Access</td><td class="cross">—</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Priority Event Booking</td><td class="cross">—</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Annual Gala Invitation</td><td class="cross">—</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Voting Rights</td><td class="cross">—</td><td class="check">✓</td><td class="gold-check">✓</td></tr>
+      <tr><td>Reserved Gala Table</td><td class="cross">—</td><td class="cross">—</td><td class="gold-check">✓</td></tr>
+      <tr><td>Board Advisory Access</td><td class="cross">—</td><td class="cross">—</td><td class="gold-check">✓</td></tr>
+      <tr><td>Named Scholarship Fund</td><td class="cross">—</td><td class="cross">—</td><td class="gold-check">✓</td></tr>
+      <tr><td>Legacy Recognition</td><td class="cross">—</td><td class="cross">—</td><td class="gold-check">✓</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--white);">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+    <div>
+      <div class="section-tag reveal">Questions</div>
+      <h2 class="section-title reveal">Frequently <em>Asked</em></h2>
+      <p class="section-desc reveal">Have a question not answered here? <a href="contact.html" style="color:var(--emerald);">Contact us</a> anytime.</p>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Who is eligible for membership?</div>
+        <div class="faq-a"><p>Any graduate of TENPOSDA is eligible to join as an Associate member at no cost. Full membership and Patron status are open to all verified graduates upon payment of the annual subscription.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How is my membership verified?</div>
+        <div class="faq-a"><p>We verify your enrollment through our partnership with TENPOSDA's registrar. Simply provide your student ID or graduation year, and our team will confirm within 2–3 business days.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I upgrade or downgrade my membership?</div>
+        <div class="faq-a"><p>Yes — you can upgrade at any time from your member dashboard, and the fee difference is prorated. Downgrades take effect at the next renewal date.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is the Patron membership tax-deductible?</div>
+        <div class="faq-a"><p>The portion of your Patron fee allocated to the Scholarship Fund may be tax-deductible depending on your country of residence. We provide a donation receipt that can be used for tax purposes.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What if I want a refund?</div>
+        <div class="faq-a"><p>We offer a full refund within 30 days of joining if you are not satisfied. After 30 days, a prorated refund for the unused months may be issued upon request.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP FORM -->
+<section style="background:var(--cream);" id="signup">
+  <div class="section-tag reveal" style="justify-content:center;">Ready to Join?</div>
+  <h2 class="section-title reveal" style="text-align:center;">Complete Your <em>Application</em></h2>
+  <p class="section-desc reveal" style="text-align:center;margin:0 auto 48px;">Fill in your details below. Our team will verify your graduation and send your welcome pack within 3 business days.</p>
+  <div class="signup-form reveal">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">First Name *</label>
+        <input class="form-input" type="text" placeholder="e.g. Amara"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name *</label>
+        <input class="form-input" type="text" placeholder="e.g. Mensah"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address *</label>
+        <input class="form-input" type="email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="+254 ..."/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Year of Graduation *</label>
+        <input class="form-input" type="number" placeholder="e.g. 2010" min="1970" max="2026"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Country of Residence</label>
+        <select class="form-select">
+          <option>Kenya</option><option>Nigeria</option><option>Kenya</option>
+          <option>USA</option><option>UK</option><option>South Africa</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Industry / Profession</label>
+        <input class="form-input" type="text" placeholder="e.g. Healthcare, Finance, Law..."/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">LinkedIn Profile</label>
+        <input class="form-input" type="url" placeholder="https://linkedin.com/in/..."/>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Membership Tier *</label>
+        <div class="tier-select">
+          <input type="radio" name="tier" id="t-assoc" class="tier-radio" value="Associate" checked/>
+          <label for="t-assoc" class="tier-radio-label">Associate (Free)</label>
+          <input type="radio" name="tier" id="t-full" class="tier-radio" value="Full Member"/>
+          <label for="t-full" class="tier-radio-label">Full Member (KSH120/yr)</label>
+          <input type="radio" name="tier" id="t-patron" class="tier-radio" value="Patron"/>
+          <label for="t-patron" class="tier-radio-label">Patron (KSH500/yr)</label>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Brief Bio (optional)</label>
+        <textarea class="form-textarea" placeholder="Tell the community a little about yourself and your career journey..."></textarea>
+      </div>
+    </div>
+    <button class="form-submit">Submit Application →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">TENPOSDA ALUMNI</div><div class="footer-tagline">"Excellence remembered.<br/>Legacy lived."</div><div class="footer-social"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">fb</a><a href="#" class="social-btn">tw</a><a href="#" class="social-btn">ig</a></div></div>
+    <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Events</a></li><li><a href="directory.html">Directory</a></li></ul></div>
+    <div><div class="footer-col-title">Community</div><ul class="footer-links"><li><a href="news.html">News</a></li><li><a href="membership.html">Membership</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="#">alumni@tenposda.org</a></li><li><a href="#">+1 (800) TEN-POSDA</a></li><li><a href="#">TENPOSDA Campus</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 TENPOSDA Alumni Association<span class="divider">◆</span>All Rights Reserved</div><div>Privacy Policy<span class="divider">·</span>Terms of Use</div></div>
+</footer>
+<script>
+const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ob.observe(el));
+function toggleFaq(el){const item=el.parentElement;item.classList.toggle('open');}
+function selectTier(name){
+  document.querySelectorAll('.tier-radio').forEach(r=>{r.checked=r.value===name;});
+  document.getElementById('signup').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

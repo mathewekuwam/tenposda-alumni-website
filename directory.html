@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Alumni Directory – TENPOSDA ALUMNI</title>
+<link rel="stylesheet" href="base.css"/>
+<style>
+.search-bar{background:var(--white);border-radius:4px;padding:32px;border:1px solid rgba(10,107,69,0.12);margin-bottom:36px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;}
+.search-bar .fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;}
+.field-group{display:flex;flex-direction:column;gap:6px;}
+.field-label{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--text-muted);}
+.field-input{padding:10px 14px;border:1px solid rgba(10,107,69,0.2);border-radius:2px;font-family:'Lato',sans-serif;font-size:0.88rem;color:var(--text-dark);background:var(--cream);outline:none;transition:border-color 0.2s;}
+.field-input:focus{border-color:var(--emerald);}
+.search-btn{background:var(--emerald);color:var(--white);border:none;padding:12px 28px;font-family:'Lato',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:background 0.25s;height:42px;}
+.search-btn:hover{background:var(--emerald-dark);}
+.results-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+.results-count{font-size:0.82rem;color:var(--text-muted);}
+.results-count strong{color:var(--text-dark);}
+.view-toggle{display:flex;gap:4px;}
+.view-btn{padding:8px 12px;border:1px solid rgba(10,107,69,0.2);background:var(--white);border-radius:2px;cursor:pointer;font-size:0.8rem;transition:all 0.2s;}
+.view-btn.active{background:var(--emerald);color:var(--white);border-color:var(--emerald);}
+.alumni-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.alumni-card{background:var(--white);border-radius:4px;border:1px solid rgba(10,107,69,0.1);padding:28px 20px;text-align:center;transition:all 0.25s;cursor:pointer;}
+.alumni-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.08);border-color:var(--emerald);}
+.a-avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:1.25rem;font-weight:700;margin:0 auto 16px;color:var(--white);}
+.a-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--text-dark);margin-bottom:4px;}
+.a-role{font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;line-height:1.4;}
+.a-cohort{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px;}
+.a-country{font-size:0.75rem;color:var(--text-muted);}
+.a-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px;}
+.a-tag{font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;background:var(--emerald-pale);color:var(--emerald);border-radius:2px;font-weight:700;}
+.connect-btn{display:block;margin-top:16px;padding:8px;border:1px solid rgba(10,107,69,0.25);border-radius:2px;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--emerald);text-decoration:none;transition:all 0.2s;}
+.connect-btn:hover{background:var(--emerald);color:var(--white);}
+.pagination{display:flex;gap:8px;justify-content:center;margin-top:48px;align-items:center;}
+.page-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(10,107,69,0.2);border-radius:2px;font-size:0.82rem;cursor:pointer;color:var(--text-mid);background:var(--white);transition:all 0.2s;}
+.page-btn:hover,.page-btn.active{background:var(--emerald);color:var(--white);border-color:var(--emerald);}
+.spotlight-strip{background:var(--emerald-dark);border-radius:4px;padding:40px 48px;margin-bottom:48px;display:flex;align-items:center;gap:32px;}
+.spotlight-strip .s-avatar{width:70px;height:70px;border-radius:50%;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:1.4rem;color:var(--gold);font-weight:700;flex-shrink:0;}
+.spotlight-strip .s-text{}
+.spotlight-strip .s-label{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px;}
+.spotlight-strip .s-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--white);font-weight:600;margin-bottom:4px;}
+.spotlight-strip .s-info{font-size:0.85rem;color:rgba(255,255,255,0.65);}
+.spotlight-strip .s-btn{margin-left:auto;flex-shrink:0;}
+@media(max-width:900px){.alumni-grid{grid-template-columns:repeat(2,1fr);}.search-bar .fields{grid-template-columns:1fr 1fr;}.search-bar{grid-template-columns:1fr;}.spotlight-strip{flex-direction:column;text-align:center;}.spotlight-strip .s-btn{margin-left:0;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand"><div class="nav-emblem">T</div>TENPOSDA ALUMNI</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="directory.html" class="active">Directory</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="membership.html" class="nav-cta">Join</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">◆</span><span>Directory</span></div>
+    <div class="page-tag">Find · Connect · Grow</div>
+    <h1>Alumni <span>Directory</span></h1>
+    <p>Search our global network of over 12,000 TENPOSDA graduates. Find mentors, collaborators, and lifelong friends across industries and continents.</p>
+  </div>
+</div>
+
+<section style="background:var(--cream);">
+
+  <!-- MEMBER OF MONTH -->
+  <div class="spotlight-strip reveal">
+    <div class="s-avatar">AM</div>
+    <div class="s-text">
+      <div class="s-label">✦ Member of the Month – May 2026</div>
+      <div class="s-name">Amara Mensah</div>
+      <div class="s-info">CEO, Meridian Holdings Group · Class of 2003 · Accra, Ghana</div>
+    </div>
+    <a href="#" class="btn-primary s-btn" style="background:var(--gold);color:var(--emerald-dark);">View Profile</a>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-bar reveal">
+    <div class="fields">
+      <div class="field-group">
+        <label class="field-label">Search by Name</label>
+        <input class="field-input" type="text" placeholder="e.g. Amara Mensah" id="search-name" oninput="filterAlumni()"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Graduation Year</label>
+        <select class="field-input" id="search-year" onchange="filterAlumni()">
+          <option value="">All Years</option>
+          <option>1995–2000</option><option>2001–2005</option><option>2006–2010</option>
+          <option>2011–2015</option><option>2016–2020</option><option>2021–2026</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Industry</label>
+        <select class="field-input" id="search-industry" onchange="filterAlumni()">
+          <option value="">All Industries</option>
+          <option>Business</option><option>Medicine</option><option>Law</option>
+          <option>Technology</option><option>Government</option><option>Academia</option><option>Arts</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Country</label>
+        <select class="field-input" id="search-country" onchange="filterAlumni()">
+          <option value="">All Countries</option>
+          <option>Ghana</option><option>Nigeria</option><option>Kenya</option>
+          <option>USA</option><option>UK</option><option>South Africa</option><option>Germany</option>
+        </select>
+      </div>
+    </div>
+    <button class="search-btn" onclick="filterAlumni()">Search</button>
+  </div>
+
+  <div class="results-meta reveal">
+    <div class="results-count">Showing <strong id="result-count">16</strong> of <strong>12,000+</strong> alumni</div>
+    <div class="view-toggle">
+      <button class="view-btn active">⊞ Grid</button>
+      <button class="view-btn">☰ List</button>
+    </div>
+  </div>
+
+  <div class="alumni-grid" id="alumni-grid">
+    <!-- Cards injected by JS -->
+  </div>
+
+  <div class="pagination reveal" style="margin-top:48px;">
+    <button class="page-btn">‹</button>
+    <button class="page-btn active">1</button>
+    <button class="page-btn">2</button>
+    <button class="page-btn">3</button>
+    <span style="color:var(--text-muted);font-size:0.82rem;">…</span>
+    <button class="page-btn">48</button>
+    <button class="page-btn">›</button>
+  </div>
+
+  <div style="margin-top:60px;padding:40px;background:var(--emerald-pale);border-radius:4px;border:1px solid rgba(10,107,69,0.15);text-align:center;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">Members Only</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--text-dark);margin-bottom:8px;">Unlock the Full Directory</h3>
+    <p style="color:var(--text-muted);font-size:0.9rem;max-width:480px;margin:0 auto 24px;">Full member access gives you contact details, professional profiles, and direct messaging with all 12,000+ alumni in our network.</p>
+    <a href="membership.html" class="btn-primary">Upgrade to Full Member</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">TENPOSDA ALUMNI</div><div class="footer-tagline">"Excellence remembered.<br/>Legacy lived."</div><div class="footer-social"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">fb</a><a href="#" class="social-btn">tw</a><a href="#" class="social-btn">ig</a></div></div>
+    <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Events</a></li><li><a href="directory.html">Directory</a></li></ul></div>
+    <div><div class="footer-col-title">Community</div><ul class="footer-links"><li><a href="news.html">News</a></li><li><a href="membership.html">Membership</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="#">alumni@tenposda.org</a></li><li><a href="#">+1 (800) TEN-POSDA</a></li><li><a href="#">TENPOSDA Campus</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 TENPOSDA Alumni Association<span class="divider">◆</span>All Rights Reserved</div><div>Privacy Policy<span class="divider">·</span>Terms of Use</div></div>
+</footer>
+<script>
+const photoList=["https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1552058544-f2b08422138a?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1548544149-4835e62ee5b3?w=120&q=80&fit=crop","https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=120&q=80&fit=crop"];
+const alumniData=[
+  {init:'AM',bg:'#0A6B45',name:'Amara Mensah',role:'CEO, Meridian Holdings Group',cohort:'Class of 2003',country:'Ghana 🇬🇭',industry:'Business',tags:['Business','Leadership'],year:'2001–2005'},
+  {init:'JK',bg:"var(--emerald-dark)",name:'Dr. James Kiprotich',role:'Director, WHO Africa',cohort:'Class of 1998',country:'Kenya 🇰🇪',industry:'Medicine',tags:['Medicine','Policy'],year:'1995–2000'},
+  {init:'PN',bg:'#064D31',name:'Patricia Nakamura',role:'Senator, East District',cohort:'Class of 2007',country:'USA 🇺🇸',industry:'Government',tags:['Government','Law'],year:'2006–2010'},
+  {init:'RT',bg:'"var(--emerald-dark)"',name:'Raymond Tetteh',role:'Partner, KPMG Africa',cohort:'Class of 2001',country:'Ghana 🇬🇭',industry:'Business',tags:['Finance','Audit'],year:'2001–2005'},
+  {init:'SO',bg:"var(--emerald-dark)",name:'Dr. Sandra Osei',role:'Professor of Economics',cohort:'Class of 2010',country:'Ghana 🇬🇭',industry:'Academia',tags:['Academia','Research'],year:'2006–2010'},
+  {init:'LM',bg:"var(--emerald-dark)",name:'Leo Mensah-Quaye',role:'Founder, TechHub Africa',cohort:'Class of 2012',country:'Nigeria 🇳🇬',industry:'Technology',tags:['Tech','Startup'],year:'2011–2015'},
+  {init:'FA',bg:'#0A6B45',name:'Fatima Al-Rashid',role:'Editor-in-Chief, Global Press',cohort:'Class of 2015',country:'UK 🇬🇧',industry:'Arts',tags:['Media','Journalism'],year:'2011–2015'},
+  {init:'BN',bg:"var(--emerald-dark)",name:'Benjamin Nkrumah',role:'Executive Director, BrightFutures',cohort:'Class of 1995',country:'Ghana 🇬🇭',industry:'Government',tags:['NGO','Education'],year:'1995–2000'},
+  {init:'KA',bg:"var(--emerald-dark)",name:'Kofi Asante',role:'Surgeon, Korle-Bu Teaching Hosp.',cohort:'Class of 2008',country:'Ghana 🇬🇭',industry:'Medicine',tags:['Medicine'],year:'2006–2010'},
+  {init:'IM',bg:'#064D31',name:'Irene Mwangi',role:'Tech Lead, Google Africa',cohort:'Class of 2016',country:'Kenya 🇰🇪',industry:'Technology',tags:['Tech','Engineering'],year:'2016–2020'},
+  {init:'DO',bg:"var(--emerald-dark)",name:'David Owusu',role:'Barrister, Lincoln\'s Inn',cohort:'Class of 2005',country:'UK 🇬🇧',industry:'Law',tags:['Law','Human Rights'],year:'2001–2005'},
+  {init:'AJ',bg:'"var(--emerald-dark)"',name:'Adaeze Jide-Ojo',role:'VP, Access Bank Plc',cohort:'Class of 2011',country:'Nigeria 🇳🇬',industry:'Business',tags:['Finance','Banking'],year:'2011–2015'},
+  {init:'MS',bg:'#0A6B45',name:'Mohammed Sarpong',role:'Deputy Minister, Finance',cohort:'Class of 2004',country:'Ghana 🇬🇭',industry:'Government',tags:['Government','Economics'],year:'2001–2005'},
+  {init:'EN',bg:"var(--emerald-dark)",name:'Elena Ndlovu',role:'Architect, Studio Elemental',cohort:'Class of 2014',country:'South Africa 🇿🇦',industry:'Arts',tags:['Architecture','Design'],year:'2011–2015'},
+  {init:'PK',bg:"var(--emerald-dark)",name:'Prof. Peter Kwame',role:'Dean, Faculty of Medicine',cohort:'Class of 2000',country:'Ghana 🇬🇭',industry:'Academia',tags:['Medicine','Academia'],year:'1995–2000'},
+  {init:'ZA',bg:'#064D31',name:'Zara Abubakar',role:'Founder, ZA Ventures',cohort:'Class of 2019',country:'Nigeria 🇳🇬',industry:'Technology',tags:['Startup','Fintech'],year:'2016–2020'},
+];
+const colors=['#0A6B45',"var(--emerald-dark)",'#064D31',"var(--emerald-dark)","var(--emerald-dark)","var(--emerald-dark)"];
+function renderCards(data){
+  const g=document.getElementById('alumni-grid');
+  g.innerHTML=data.map(a=>`
+    <div class="alumni-card reveal">
+      <div class="a-avatar" style="background:url('${photoList[alumniData.indexOf(a) % photoList.length]}') center/cover no-repeat;font-size:0;border:2px solid var(--border);">${a.init}</div>
+      <div class="a-name">${a.name}</div>
+      <div class="a-role">${a.role}</div>
+      <div class="a-cohort">${a.cohort}</div>
+      <div class="a-country">${a.country}</div>
+      <div class="a-tags">${a.tags.map(t=>`<span class="a-tag">${t}</span>`).join('')}</div>
+      <a href="#" class="connect-btn">Connect</a>
+    </div>
+  `).join('');
+  document.getElementById('result-count').textContent=data.length;
+  document.querySelectorAll('.alumni-card').forEach(el=>{ob.observe(el);});
+}
+function filterAlumni(){
+  const name=document.getElementById('search-name').value.toLowerCase();
+  const year=document.getElementById('search-year').value;
+  const industry=document.getElementById('search-industry').value;
+  const country=document.getElementById('search-country').value;
+  const filtered=alumniData.filter(a=>{
+    return(!name||a.name.toLowerCase().includes(name))&&
+           (!year||a.year===year)&&
+           (!industry||a.industry===industry)&&
+           (!country||a.country.includes(country));
+  });
+  renderCards(filtered);
+}
+const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ob.observe(el));
+renderCards(alumniData);
+</script>
+</body>
+</html>

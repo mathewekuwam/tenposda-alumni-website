@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Events – TENPOSDA ALUMNI</title>
+<link rel="stylesheet" href="base.css"/>
+<style>
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px;align-items:center;}
+.filter-btn{padding:10px 22px;border-radius:2px;border:1px solid rgba(10,107,69,0.25);background:var(--white);color:var(--text-mid);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.22s;font-family:'Lato',sans-serif;}
+.filter-btn:hover,.filter-btn.active{background:var(--emerald);color:var(--white);border-color:var(--emerald);}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.event-card{background:var(--white);border-radius:4px;overflow:hidden;border:1px solid rgba(10,107,69,0.1);transition:transform 0.3s,box-shadow 0.3s;display:flex;flex-direction:column;}
+.event-card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,0.1);}
+.event-card.featured{grid-column:span 2;}
+.event-card-img{height:180px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:2rem;color:rgba(255,255,255,0.4);position:relative;}
+.event-card.featured .event-card-img{height:240px;}
+.ev-em,.ev-bur,.ev-dark,.ev-gr{background:var(--emerald-dark);background-size:cover!important;background-position:center!important;}
+
+
+
+.event-card-img .badge{position:absolute;top:16px;left:16px;background:var(--gold);color:var(--emerald-dark);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:2px;font-family:'Lato',sans-serif;}
+.event-date-strip{position:absolute;top:16px;right:16px;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);border-radius:2px;padding:10px 14px;text-align:center;color:var(--white);}
+.event-date-strip .day{font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;line-height:1;color:var(--gold);}
+.event-date-strip .mon{font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.7);font-weight:700;}
+.event-body{padding:24px;flex:1;display:flex;flex-direction:column;}
+.ev-type{font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:var(--emerald);margin-bottom:8px;}
+.ev-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--text-dark);margin-bottom:12px;line-height:1.3;}
+.ev-detail{display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;}
+.ev-desc{font-size:0.87rem;color:var(--text-mid);line-height:1.65;margin:14px 0 20px;font-weight:300;flex:1;}
+.ev-link{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;color:var(--emerald);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:auto;transition:gap 0.2s;}
+.ev-link:hover{gap:10px;}
+.ev-link::after{content:'→';}
+.ev-link.full{color:var(--text-muted);pointer-events:none;}
+.ev-link.full::after{content:'';}
+.past-label{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:1px solid rgba(122,122,122,0.2);color:var(--text-muted);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;padding:4px 12px;border-radius:2px;font-weight:700;margin-top:12px;}
+.section-divider{display:flex;align-items:center;gap:16px;margin:60px 0 40px;}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:rgba(10,107,69,0.15);}
+.section-divider span{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);font-weight:600;}
+.cta-banner{background:var(--emerald-dark);border-radius:4px;padding:50px 48px;display:flex;align-items:center;justify-content:space-between;gap:40px;margin-top:60px;}
+.cta-banner h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--white);font-weight:600;margin-bottom:8px;}
+.cta-banner p{color:rgba(255,255,255,0.65);font-size:0.9rem;font-weight:300;}
+.cta-banner a{white-space:nowrap;}
+@media(max-width:900px){.events-grid{grid-template-columns:1fr;}.event-card.featured{grid-column:span 1;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand"><div class="nav-emblem">T</div>TENPOSDA ALUMNI</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html" class="active">Events</a></li>
+    <li><a href="directory.html">Directory</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="membership.html" class="nav-cta">Join</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">◆</span><span>Events</span></div>
+    <div class="page-tag">Gather · Connect · Celebrate</div>
+    <h1>Alumni <span>Events</span></h1>
+    <p>From intimate mentoring circles to the grand Annual Gala — every TENPOSDA event is designed to deepen connections and inspire lasting impact.</p>
+  </div>
+</div>
+
+<section style="background:var(--cream);">
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" onclick="filterEvents('all',this)">All Events</button>
+    <button class="filter-btn" onclick="filterEvents('signature',this)">Signature</button>
+    <button class="filter-btn" onclick="filterEvents('professional',this)">Professional</button>
+    <button class="filter-btn" onclick="filterEvents('social',this)">Social</button>
+    <button class="filter-btn" onclick="filterEvents('regional',this)">Regional</button>
+  </div>
+
+  <!-- UPCOMING -->
+  <div class="section-tag reveal">Upcoming Events</div>
+  <h2 class="section-title reveal">What's <em>Coming</em></h2>
+
+  <div class="events-grid" id="events-container" style="margin-top:40px;">
+
+    <div class="event-card featured reveal" data-cat="signature">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1519671282429-b44b9f3ea924?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-gr">
+        <div class="badge">★ Flagship Event</div>
+        <div class="event-date-strip"><div class="day">14</div><div class="mon">Jun 2026</div></div>
+        TENPOSDA
+      </div>
+      <div class="event-body">
+        <div class="ev-type">Signature · Gala</div>
+        <div class="ev-title">Annual Gala Dinner 2026 — The Golden Jubilee Edition</div>
+        <div class="ev-detail">📍 Grand Ballroom, Kempinski Hotel · City Centre</div>
+        <div class="ev-detail">🕖 6:30 PM – 11:30 PM &nbsp;&nbsp; 👔 Black Tie</div>
+        <div class="ev-desc">Our most celebrated evening of the year. This year's gala marks a special milestone — honouring the class cohorts of 2001 and 2016 alongside the announcement of the 2026 Distinguished Alumni Awards. Live music, a gourmet dinner, silent auction, and a keynote address by a surprise guest.</div>
+        <a href="#" class="ev-link">Reserve Your Table</a>
+      </div>
+    </div>
+
+    <div class="event-card reveal" data-cat="professional" style="transition-delay:0.1s">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-bur">
+        <div class="event-date-strip"><div class="day">03</div><div class="mon">Jul 2026</div></div>
+        LS
+      </div>
+      <div class="event-body">
+        <div class="ev-type">Professional · Summit</div>
+        <div class="ev-title">Leadership & Innovation Summit</div>
+        <div class="ev-detail">📍 TENPOSDA Conference Centre</div>
+        <div class="ev-detail">🕗 9:00 AM – 6:00 PM</div>
+        <div class="ev-desc">A full-day summit featuring keynote sessions, panel discussions, and breakout workshops led by alumni leaders. Topics span entrepreneurship, public policy, climate leadership, and AI in the workplace.</div>
+        <a href="#" class="ev-link">Register Now</a>
+      </div>
+    </div>
+
+    <div class="event-card reveal" data-cat="social" style="transition-delay:0.15s">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-dark">
+        <div class="event-date-strip"><div class="day">22</div><div class="mon">Aug 2026</div></div>
+        HC
+      </div>
+      <div class="event-body">
+        <div class="ev-type">Social · Reunion</div>
+        <div class="ev-title">Homecoming Weekend 2026</div>
+        <div class="ev-detail">📍 TENPOSDA Main Campus</div>
+        <div class="ev-detail">🗓 22–24 August · All Weekend</div>
+        <div class="ev-desc">Return to your roots. Class reunions, campus tours, legacy awards ceremony, alumni vs. student games, and a Sunday community picnic open to all TENPOSDA graduates and their families.</div>
+        <a href="#" class="ev-link">Register Attendance</a>
+      </div>
+    </div>
+
+    <div class="event-card reveal" data-cat="regional" style="transition-delay:0.2s">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-em">
+        <div class="event-date-strip"><div class="day">10</div><div class="mon">Sep 2026</div></div>
+        NY
+      </div>
+      <div class="event-body">
+        <div class="ev-type">Regional · Networking</div>
+        <div class="ev-title">New York Chapter Mixer</div>
+        <div class="ev-detail">📍 The Midtown Club, Manhattan</div>
+        <div class="ev-detail">🕖 6:00 PM – 9:00 PM</div>
+        <div class="ev-desc">Our flagship North American chapter gathers quarterly for an evening of drinks, conversation, and connections. New to the city? This is the perfect introduction to the TENPOSDA network in the US.</div>
+        <a href="#" class="ev-link">RSVP Free</a>
+      </div>
+    </div>
+
+    <div class="event-card reveal" data-cat="professional" style="transition-delay:0.25s">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-bur">
+        <div class="event-date-strip"><div class="day">18</div><div class="mon">Oct 2026</div></div>
+        MC
+      </div>
+      <div class="event-body">
+        <div class="ev-type">Professional · Mentorship</div>
+        <div class="ev-title">Mentorship Circle: Class of 2018–2023</div>
+        <div class="ev-detail">📍 Online (Zoom) + Campus Hub</div>
+        <div class="ev-detail">🕔 4:00 PM – 7:00 PM</div>
+        <div class="ev-desc">A structured afternoon where young alumni are paired with experienced mentors from across industries. Applications to be a mentor or mentee are now open for this cohort session.</div>
+        <a href="#" class="ev-link">Apply to Participate</a>
+      </div>
+    </div>
+
+    <div class="event-card reveal" data-cat="signature" style="transition-delay:0.3s">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-gr">
+        <div class="event-date-strip"><div class="day">06</div><div class="mon">Dec 2026</div></div>
+        GA
+      </div>
+      <div class="event-body">
+        <div class="ev-type">Signature · Philanthropy</div>
+        <div class="ev-title">Year-End Giving Gala</div>
+        <div class="ev-detail">📍 Rooftop Terrace, Alumni House</div>
+        <div class="ev-detail">🕕 5:00 PM – 10:00 PM · Smart Casual</div>
+        <div class="ev-desc">Celebrate the year's achievements while raising funds for the TENPOSDA Scholarship Fund. Live entertainment, fund-matching by Patron members, and the presentation of new bursaries.</div>
+        <a href="#" class="ev-link">Save the Date</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAST EVENTS -->
+  <div class="section-divider reveal"><span>Past Events</span></div>
+  <div class="events-grid">
+    <div class="event-card reveal" style="opacity:0.75;">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1519671282429-b44b9f3ea924?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-em" style="height:100px;"></div>
+      <div class="event-body">
+        <div class="ev-type">Signature · Gala</div>
+        <div class="ev-title">Annual Gala Dinner 2025</div>
+        <div class="ev-detail">📍 Sheraton Grand Hotel · Feb 2025</div>
+        <div class="past-label">✓ 320 Attendees</div>
+        <a href="#" class="ev-link full" style="margin-top:14px;">View Highlights</a>
+      </div>
+    </div>
+    <div class="event-card reveal" style="opacity:0.75;transition-delay:0.1s">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-bur" style="height:100px;"></div>
+      <div class="event-body">
+        <div class="ev-type">Professional · Summit</div>
+        <div class="ev-title">Leadership Summit 2025</div>
+        <div class="ev-detail">📍 Campus Centre · Sep 2025</div>
+        <div class="past-label">✓ 200 Participants</div>
+        <a href="#" class="ev-link full" style="margin-top:14px;">View Highlights</a>
+      </div>
+    </div>
+    <div class="event-card reveal" style="opacity:0.75;transition-delay:0.2s">
+      <div style="background:linear-gradient(rgba(4,60,38,0.55),rgba(4,60,38,0.7)),url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&q=80&fit=crop') center/cover no-repeat;" class="event-card-img ev-dark" style="height:100px;"></div>
+      <div class="event-body">
+        <div class="ev-type">Social · Reunion</div>
+        <div class="ev-title">Homecoming Weekend 2025</div>
+        <div class="ev-detail">📍 Main Campus · Aug 2025</div>
+        <div class="past-label">✓ 500+ Families</div>
+        <a href="#" class="ev-link full" style="margin-top:14px;">View Highlights</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-banner reveal">
+    <div>
+      <h3>Host an Alumni Event</h3>
+      <p>Are you a chapter leader or member with an event idea? We can help you plan, fund, and promote alumni gatherings anywhere in the world.</p>
+    </div>
+    <a href="contact.html" class="btn-primary">Propose an Event</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">TENPOSDA ALUMNI</div><div class="footer-tagline">"Excellence remembered.<br/>Legacy lived."</div><div class="footer-social"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">fb</a><a href="#" class="social-btn">tw</a><a href="#" class="social-btn">ig</a></div></div>
+    <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Events</a></li><li><a href="directory.html">Directory</a></li></ul></div>
+    <div><div class="footer-col-title">Community</div><ul class="footer-links"><li><a href="news.html">News</a></li><li><a href="membership.html">Membership</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="#">alumni@tenposda.org</a></li><li><a href="#">+1 (800) TEN-POSDA</a></li><li><a href="#">TENPOSDA Campus</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 TENPOSDA Alumni Association<span class="divider">◆</span>All Rights Reserved</div><div>Privacy Policy<span class="divider">·</span>Terms of Use</div></div>
+</footer>
+<script>
+const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ob.observe(el));
+function filterEvents(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#events-container .event-card').forEach(c=>{
+    if(cat==='all'||c.dataset.cat===cat){c.style.display='flex';}else{c.style.display='none';}
+  });
+}
+</script>
+</body>
+</html>

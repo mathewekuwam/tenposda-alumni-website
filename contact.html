@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contact – TENPOSDA ALUMNI</title>
+<link rel="stylesheet" href="base.css"/>
+<style>
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.contact-form-box{background:var(--white);border-radius:4px;padding:48px;border:1px solid rgba(10,107,69,0.12);}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--text-dark);margin-bottom:6px;}
+.form-subtitle{font-size:0.85rem;color:var(--text-muted);margin-bottom:32px;font-weight:300;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
+.form-label{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--text-muted);}
+.form-input,.form-select,.form-textarea{padding:12px 16px;border:1px solid rgba(10,107,69,0.2);border-radius:2px;font-family:'Lato',sans-serif;font-size:0.9rem;background:var(--cream);color:var(--text-dark);outline:none;transition:border-color 0.2s;width:100%;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--emerald);}
+.form-textarea{resize:vertical;min-height:130px;}
+.form-submit{background:var(--emerald);color:var(--white);border:none;padding:15px 36px;font-family:'Lato',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:background 0.25s;width:100%;margin-top:6px;}
+.form-submit:hover{background:var(--emerald-dark);}
+.form-note{font-size:0.75rem;color:var(--text-muted);margin-top:12px;text-align:center;}
+.contact-info{}
+.info-block{display:flex;gap:20px;margin-bottom:32px;align-items:flex-start;}
+.info-icon{width:48px;height:48px;border-radius:50%;background:var(--emerald-pale);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;border:1px solid rgba(10,107,69,0.15);}
+.info-title{font-family:'Cinzel',serif;font-size:0.78rem;letter-spacing:0.1em;color:var(--emerald);margin-bottom:4px;font-weight:600;}
+.info-detail{font-size:0.88rem;color:var(--text-mid);line-height:1.65;}
+.info-detail a{color:var(--text-mid);text-decoration:none;}
+.info-detail a:hover{color:var(--emerald);}
+.hours-table{margin-top:32px;background:var(--white);border-radius:4px;overflow:hidden;border:1px solid rgba(10,107,69,0.1);}
+.hours-row{display:flex;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(10,107,69,0.08);font-size:0.85rem;}
+.hours-row:last-child{border-bottom:none;}
+.hours-row .day{color:var(--text-mid);font-weight:400;}
+.hours-row .time{color:var(--emerald);font-weight:700;font-size:0.82rem;}
+.chapters-section{margin-top:60px;}
+.chapters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;}
+.chapter-card{background:var(--white);border-radius:4px;padding:24px;border:1px solid rgba(10,107,69,0.1);text-align:center;transition:all 0.25s;}
+.chapter-card:hover{border-color:var(--emerald);transform:translateY(-3px);}
+.chapter-flag{font-size:2rem;margin-bottom:10px;}
+.chapter-city{font-family:'Cinzel',serif;font-size:0.82rem;letter-spacing:0.08em;color:var(--emerald);font-weight:600;margin-bottom:4px;}
+.chapter-country{font-size:0.78rem;color:var(--text-muted);}
+.chapter-contact{font-size:0.72rem;color:var(--gold);font-weight:700;margin-top:8px;text-decoration:none;display:block;}
+.map-placeholder{background:var(--emerald-dark);border-radius:4px;height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;margin-top:60px;}
+.map-placeholder .mp-icon{font-size:3rem;}
+.map-placeholder p{color:rgba(255,255,255,0.7);font-size:0.9rem;}
+.map-placeholder a{color:var(--gold);font-size:0.78rem;font-weight:700;text-decoration:none;letter-spacing:0.12em;text-transform:uppercase;}
+.success-msg{display:none;background:var(--emerald-pale);border:1px solid rgba(10,107,69,0.25);border-radius:2px;padding:16px 20px;margin-top:16px;color:var(--emerald);font-size:0.88rem;font-weight:700;}
+@media(max-width:900px){.contact-layout{grid-template-columns:1fr;}.chapters-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand"><div class="nav-emblem">T</div>TENPOSDA ALUMNI</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="directory.html">Directory</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="membership.html" class="nav-cta">Join</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">◆</span><span>Contact</span></div>
+    <div class="page-tag">We're Here to Help</div>
+    <h1>Get in <span>Touch</span></h1>
+    <p>Whether you're a new graduate finding your feet or a long-standing member with a proposal — the TENPOSDA Alumni team is always glad to hear from you.</p>
+  </div>
+</div>
+
+<section style="background:var(--cream);">
+  <div class="contact-layout">
+    <!-- FORM -->
+    <div class="contact-form-box reveal">
+      <div class="form-title">Send Us a Message</div>
+      <div class="form-subtitle">We respond to all enquiries within 2 business days.</div>
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input class="form-input" type="text" placeholder="Your full name" id="c-name"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address *</label>
+        <input class="form-input" type="email" placeholder="you@example.com" id="c-email"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Graduation Year (if applicable)</label>
+        <input class="form-input" type="number" placeholder="e.g. 2010" min="1970" max="2026"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject *</label>
+        <select class="form-select">
+          <option>General Enquiry</option>
+          <option>Membership & Registration</option>
+          <option>Events & Tickets</option>
+          <option>Sponsorship & Partnership</option>
+          <option>Media & Press</option>
+          <option>Share a Story / News</option>
+          <option>Technical Support</option>
+          <option>Scholarship & Philanthropy</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message *</label>
+        <textarea class="form-textarea" placeholder="Tell us how we can help you..." id="c-msg"></textarea>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;">
+        <input type="checkbox" id="consent" style="margin-top:3px;accent-color:var(--emerald);"/>
+        <label for="consent" style="font-size:0.78rem;color:var(--text-muted);line-height:1.5;">I agree to TENPOSDA Alumni Association storing my information in line with the <a href="#" style="color:var(--emerald);">Privacy Policy</a>.</label>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message →</button>
+      <div class="success-msg" id="success-msg">✓ Your message has been sent. We'll be in touch within 2 business days.</div>
+      <p class="form-note">Your information is never shared with third parties.</p>
+    </div>
+
+    <!-- INFO -->
+    <div class="contact-info reveal" style="transition-delay:0.15s">
+      <div class="section-tag">Reach Us</div>
+      <h2 class="section-title" style="margin-bottom:32px;">We'd Love to <em>Hear From You</em></h2>
+
+      <div class="info-block">
+        <div class="info-icon">📧</div>
+        <div>
+          <div class="info-title">Email</div>
+          <div class="info-detail">
+            General: <a href="mailto:alumni@tenposda.org">alumni@tenposda.org</a><br/>
+            Membership: <a href="mailto:membership@tenposda.org">membership@tenposda.org</a><br/>
+            Events: <a href="mailto:events@tenposda.org">events@tenposda.org</a><br/>
+            Media: <a href="mailto:media@tenposda.org">media@tenposda.org</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-title">Phone</div>
+          <div class="info-detail">
+            Secretariat: +233 30 277 8000<br/>
+            Membership Hotline: +233 30 277 8100<br/>
+            International: +1 (800) TEN-POSDA
+          </div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-title">Physical Address</div>
+          <div class="info-detail">
+            TENPOSDA Alumni House<br/>
+            14 University Avenue, Alumni Quarter<br/>
+            TENPOSDA Campus, Accra, Ghana
+          </div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-icon">📬</div>
+        <div>
+          <div class="info-title">Postal Address</div>
+          <div class="info-detail">
+            P.O. Box AT 1980<br/>
+            Accra, Ghana
+          </div>
+        </div>
+      </div>
+
+      <div class="hours-table">
+        <div style="padding:14px 20px;background:var(--emerald);"><span style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);font-weight:600;">Office Hours</span></div>
+        <div class="hours-row"><span class="day">Monday – Wednesday</span><span class="time">8:00 AM – 5:00 PM</span></div>
+        <div class="hours-row"><span class="day">Thursday</span><span class="time">8:00 AM – 6:00 PM</span></div>
+        <div class="hours-row"><span class="day">Friday</span><span class="time">8:00 AM – 3:00 PM</span></div>
+        <div class="hours-row"><span class="day">Saturday & Sunday</span><span class="time" style="color:var(--text-muted);">Closed</span></div>
+        <div style="padding:12px 20px;background:var(--emerald-pale);border-top:1px solid rgba(10,107,69,0.1);font-size:0.75rem;color:var(--text-muted);">* Event enquiries may be handled outside these hours during peak event seasons.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-placeholder reveal" style="background:linear-gradient(rgba(4,60,38,0.70),rgba(4,60,38,0.80)),url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&q=80&fit=crop') center/cover no-repeat;" style="margin-top:60px;">
+    <div class="mp-icon">📍</div>
+    <p>TENPOSDA Alumni House — 14 University Avenue, Accra, Ghana</p>
+    <a href="https://maps.google.com" target="_blank">Open in Google Maps →</a>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="chapters-section">
+    <div class="section-tag reveal">Global Presence</div>
+    <h2 class="section-title reveal">Regional <em>Chapters</em></h2>
+    <p class="section-desc reveal">Can't make it to headquarters? Connect with your nearest TENPOSDA Alumni chapter.</p>
+    <div class="chapters-grid">
+      <div class="chapter-card reveal">
+        <div class="chapter-flag">🇬🇧</div>
+        <div class="chapter-city">London</div>
+        <div class="chapter-country">United Kingdom</div>
+        <a href="mailto:london@tenposda.org" class="chapter-contact">london@tenposda.org</a>
+      </div>
+      <div class="chapter-card reveal" style="transition-delay:0.08s">
+        <div class="chapter-flag">🇺🇸</div>
+        <div class="chapter-city">New York</div>
+        <div class="chapter-country">United States</div>
+        <a href="mailto:newyork@tenposda.org" class="chapter-contact">newyork@tenposda.org</a>
+      </div>
+      <div class="chapter-card reveal" style="transition-delay:0.16s">
+        <div class="chapter-flag">🇳🇬</div>
+        <div class="chapter-city">Lagos</div>
+        <div class="chapter-country">Nigeria</div>
+        <a href="mailto:lagos@tenposda.org" class="chapter-contact">lagos@tenposda.org</a>
+      </div>
+      <div class="chapter-card reveal" style="transition-delay:0.24s">
+        <div class="chapter-flag">🇰🇪</div>
+        <div class="chapter-city">Nairobi</div>
+        <div class="chapter-country">Kenya</div>
+        <a href="mailto:nairobi@tenposda.org" class="chapter-contact">nairobi@tenposda.org</a>
+      </div>
+      <div class="chapter-card reveal" style="transition-delay:0.32s">
+        <div class="chapter-flag">🇿🇦</div>
+        <div class="chapter-city">Johannesburg</div>
+        <div class="chapter-country">South Africa</div>
+        <a href="mailto:joburg@tenposda.org" class="chapter-contact">joburg@tenposda.org</a>
+      </div>
+      <div class="chapter-card reveal" style="transition-delay:0.4s">
+        <div class="chapter-flag">🇩🇪</div>
+        <div class="chapter-city">Berlin</div>
+        <div class="chapter-country">Germany</div>
+        <a href="mailto:berlin@tenposda.org" class="chapter-contact">berlin@tenposda.org</a>
+      </div>
+    </div>
+    <p style="margin-top:24px;font-size:0.82rem;color:var(--text-muted);text-align:center;" class="reveal">
+      Don't see your city? <a href="#" style="color:var(--emerald);font-weight:700;">Apply to start a new chapter →</a>
+    </p>
+  </div>
+
+  <!-- SOCIAL -->
+  <div style="margin-top:60px;text-align:center;" class="reveal">
+    <div class="section-tag" style="justify-content:center;">Stay Connected</div>
+    <h2 class="section-title" style="margin-bottom:20px;">Follow <em>Our Story</em></h2>
+    <p class="section-desc" style="margin:0 auto 36px;">Join the conversation. Stay updated on events, spotlights, and opportunities across all our channels.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:var(--white);border:1px solid rgba(10,107,69,0.15);border-radius:2px;text-decoration:none;color:var(--text-mid);font-size:0.82rem;font-weight:700;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--emerald)'" onmouseout="this.style.borderColor='rgba(10,107,69,0.15)'">
+        <span style="font-weight:900;color:#0077B5;">in</span> LinkedIn
+      </a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:var(--white);border:1px solid rgba(10,107,69,0.15);border-radius:2px;text-decoration:none;color:var(--text-mid);font-size:0.82rem;font-weight:700;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--emerald)'" onmouseout="this.style.borderColor='rgba(10,107,69,0.15)'">
+        <span style="color:#1877F2;">fb</span> Facebook
+      </a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:var(--white);border:1px solid rgba(10,107,69,0.15);border-radius:2px;text-decoration:none;color:var(--text-mid);font-size:0.82rem;font-weight:700;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--emerald)'" onmouseout="this.style.borderColor='rgba(10,107,69,0.15)'">
+        <span style="color:#E1306C;">◈</span> Instagram
+      </a>
+      <a href="#" style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:var(--white);border:1px solid rgba(10,107,69,0.15);border-radius:2px;text-decoration:none;color:var(--text-mid);font-size:0.82rem;font-weight:700;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--emerald)'" onmouseout="this.style.borderColor='rgba(10,107,69,0.15)'">
+        <span style="color:#1DA1F2;">tw</span> Twitter / X
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">TENPOSDA ALUMNI</div><div class="footer-tagline">"Excellence remembered.<br/>Legacy lived."</div><div class="footer-social"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">fb</a><a href="#" class="social-btn">tw</a><a href="#" class="social-btn">ig</a></div></div>
+    <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Events</a></li><li><a href="directory.html">Directory</a></li></ul></div>
+    <div><div class="footer-col-title">Community</div><ul class="footer-links"><li><a href="news.html">News</a></li><li><a href="membership.html">Membership</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="#">alumni@tenposda.org</a></li><li><a href="#">+233 30 277 8000</a></li><li><a href="#">14 University Avenue, Accra</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 TENPOSDA Alumni Association<span class="divider">◆</span>All Rights Reserved</div><div>Privacy Policy<span class="divider">·</span>Terms of Use</div></div>
+</footer>
+<script>
+const ob=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ob.observe(el));
+function submitForm(){
+  const name=document.getElementById('c-name').value;
+  const email=document.getElementById('c-email').value;
+  const msg=document.getElementById('c-msg').value;
+  if(!name||!email||!msg){alert('Please fill in all required fields.');return;}
+  const s=document.getElementById('success-msg');
+  s.style.display='block';
+  setTimeout(()=>{s.style.display='none';},5000);
+}
+</script>
+</body>
+</html>
